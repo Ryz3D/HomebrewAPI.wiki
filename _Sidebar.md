@@ -1,4 +1,4 @@
-* [**Homepage**](/)
+* [**Homepage**](../wiki)
 * **Basics**
   * [**Intro to modding**](/Intro)
   * [**Flashlight Tutorial**](/Tutorial)
