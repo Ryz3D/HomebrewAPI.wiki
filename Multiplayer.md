@@ -49,17 +49,91 @@ GameObject.CreatePrimitive(PrimitiveType.Plane)
 ```
 Now let's position this plane:
 ```lua
-
+self.planeObject = GameObject.CreatePrimitive(PrimitiveType.Plane)
+self.planeObject.transform.position = Vector3(100, 0, 0)
+self.planeObject.transform.rotation = Quaternion.Euler(90, 0, 0)
 ```
 
-### Adding a Plane _with a texture_
-HBU.LoadTexture2D Application.persistentDataPath
+Now parenting to the player:
+```lua
+self.planeObject = GameObject.CreatePrimitive(PrimitiveType.Plane)
+self.planeObject.transform.parent = iter(GameObject.FindObjectsOfType("OtherPlayer"))[1].transform
 
-All we need now is positioning and parenting it, and we're good 👍.
+self.planeObject.transform.localPosition = Vector3.zero
+self.planeObject.transform.localRotation = Quaternion.identity
+```
+if you try this ^ code, you will get some _weird_ results:
+![weird results](https://i.imgur.com/uezK1En.jpg)
+
+Some tweaking later:
+```lua
+self.planeObject = GameObject.CreatePrimitive(PrimitiveType.Plane)
+self.planeObject.transform.parent = iter(GameObject.FindObjectsOfType("OtherPlayer"))[1].transform
+
+self.planeObject.transform.localPosition = Vector3(0, 0.8, 0.1) -- move it up and forwards
+self.planeObject.transform.localRotation = Quaternion.Euler(90, 0, 0) -- rotate it correctly
+self.planeObject.transform.localScale = Vector3.one * 0.2 -- scale it down
+```
+![not quite as weird results](https://i.imgur.com/eDokypg.jpg)
+Now, it's not perfectly on the head, but one day someone is going to figure that out (hopefully).
+
+### Adding a Plane _with a texture_
+```lua
+self.planeObject = GameObject.CreatePrimitive(PrimitiveType.Plane)
+self.planeObject.transform.parent = iter(GameObject.FindObjectsOfType("OtherPlayer"))[1].transform
+
+self.planeObject.transform.localPosition = Vector3(0, 0.8, 0.1)
+self.planeObject.transform.localRotation = Quaternion.Euler(90, 0, 0)
+self.planeObject.transform.localScale = Vector3.one * 0.2
+
+self.renderer = self.planeObject:GetComponent("MeshRenderer") -- gets the MeshRenderer
+self.renderer.material = Material(Shader.Find("Sprites/Default")) -- removes shading and enabled transparency
+self.renderer.material.texture = HBU.LoadTexture2D(Application.persistentDataPath.."/face.png") -- sets face.png as the texture
+```
+Read more about the [MeshRenderer](https://docs.unity3d.com/ScriptReference/MeshRenderer.html)?
+
+Now we should see some creepy faces 👻.
+
+[insert image plz]
+
+Last thing to do is loop through all players and do the thing:
+```lua
+for k,v in pairs(iter(GameObject.FindObjectsOfType("OtherPlayer"))) do
+  local planeObject = GameObject.CreatePrimitive(PrimitiveType.Plane)
+  planeObject.transform.parent = v.transform
+  
+  planeObject.transform.localPosition = Vector3(0, 0.8, 0.1)
+  planeObject.transform.localRotation = Quaternion.Euler(90, 0, 0)
+  planeObject.transform.localScale = Vector3.one * 0.2
+  
+  local renderer = local planeObject:GetComponent("MeshRenderer") -- gets the MeshRenderer
+  renderer.material = Material(Shader.Find("Sprites/Default")) -- removes shading and enabled transparency
+  renderer.material.texture = HBU.LoadTexture2D(Application.persistentDataPath.."/face.png") -- sets face.png as the texture
+end
+```
 
 ### Everything put together
 ```lua
+local cage = {}
 
+function cage:Awake()
+  for k,v in pairs(iter(GameObject.FindObjectsOfType("OtherPlayer"))) do
+    local planeObject = GameObject.CreatePrimitive(PrimitiveType.Plane)
+    planeObject.transform.parent = v.transform
+    
+    planeObject.transform.localPosition = Vector3(0, 0.8, 0.1)
+    planeObject.transform.localRotation = Quaternion.Euler(90, 0, 0)
+    planeObject.transform.localScale = Vector3.one * 0.2
+    
+    local renderer = local planeObject:GetComponent("MeshRenderer") -- gets the MeshRenderer
+    renderer.material = Material(Shader.Find("Sprites/Default")) -- removes shading and enabled transparency
+    renderer.material.texture = HBU.LoadTexture2D(Application.persistentDataPath.."/face.png") -- sets face.png as the texture
+  end
+end
+
+function cage:Update() end
+
+return cage
 ```
 
 _Author: Ryz_
