@@ -63,6 +63,7 @@ self.planeObject.transform.localPosition = Vector3.zero
 self.planeObject.transform.localRotation = Quaternion.identity
 ```
 if you try this ^ code, you will get some _weird_ results:
+
 ![weird results](https://i.imgur.com/uezK1En.jpg)
 
 Some tweaking later:
@@ -75,6 +76,7 @@ self.planeObject.transform.localRotation = Quaternion.Euler(90, 0, 0) -- rotate 
 self.planeObject.transform.localScale = Vector3.one * 0.2 -- scale it down
 ```
 ![not quite as weird results](https://i.imgur.com/eDokypg.jpg)
+
 Now, it's not perfectly on the head, but one day someone is going to figure that out (hopefully).
 
 ### Adding a Plane _with a texture_
@@ -92,9 +94,15 @@ self.renderer.material.texture = HBU.LoadTexture2D(Application.persistentDataPat
 ```
 Read more about the [MeshRenderer](https://docs.unity3d.com/ScriptReference/MeshRenderer.html)?
 
-Now we should see some creepy faces 👻.
+Now we should see one creepy face 👻.
 
-[insert image plz]
+![A Cagebot](https://i.imgur.com/gV1T4rx.jpg)
+
+You can see who is the chosen one by typing
+```lua
+print(iter(GameObject.FindObjectsOfType("OtherPlayer"))[1].playerName.name)
+```
+into the console.
 
 Last thing to do is loop through all players and do the thing:
 ```lua
@@ -135,5 +143,14 @@ function cage:Update() end
 
 return cage
 ```
+
+![Final product](https://i.imgur.com/Ep4H5qDg.jpg)
+
+Now, this mod is certainly not perfect, but I just wanted to show you how to
+1. Combine different things you learned
+2. Have fun with Nicolas Cage's face
+3. Mess with Multiplayer
+
+Thanks for reading 😄.
 
 _Author: Ryz_
