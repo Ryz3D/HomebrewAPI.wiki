@@ -7,5 +7,6 @@
   * [**The Unity Canvas**](../wiki/Unity-Canvas)
 * **Homebrew-Specific**
   * [**Finding My Vehicle**](../wiki/Finding-My-Vehicle)
+  * [**Loading Images**](../wiki/Loading-Images)
   * [**The File System**](../wiki/The-File-System)
   * [**Multiplayer**](../wiki/Multiplayer)
