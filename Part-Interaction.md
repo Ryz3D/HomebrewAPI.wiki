@@ -1,5 +1,5 @@
 # Part Interaction
-### Finding Parts
+### Finding a single Part
 In order to find Parts, first of all we need the Part name. You can find any Part name by spawning any vehicle that has the Part attached.
 
 After you spawned that vehicle, run this in the console:
@@ -19,6 +19,7 @@ This simply finds **one** Hemi Servo by name. This solution should be fast enoug
 
 Note: Double check that the Part it found is from the correct vehicle.
 
+### Finding all Parts
 Now let's find all Parts of one type:
 ```lua
 -- Finds parts on *all* vehicles
